@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F8F8"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/btnBackComparison"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:drawableStart="@drawable/ic_arrow_back"
+        android:text="  Назад"
+        android:textColor="@color/blue2"
+        android:textSize="14sp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Сравнение наставников"
+        android:textColor="@color/dark_blue"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:scrollbars="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/comparisonTable">
+            <!-- Заголовки наставников -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/blue"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="wrap_content"
+                    android:padding="11dp"
+                    android:text="Критерий"
+                    android:background="@drawable/bg_comparison_header"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="89dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:background="@drawable/bg_comparison_header"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Алексей С."
+                        android:textColor="@color/dark_blue"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="89dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_comparison_header"
+                    android:padding="8dp">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Мария И."
+                        android:textColor="@color/dark_blue"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="89dp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_comparison_header"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Иван.П"
+                        android:textColor="@color/dark_blue"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Совместимость -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="Совместимость"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp"
+                    />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:text="95%"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="88%"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="82%"
+                    android:textColor="@color/dark_blue" />
+            </LinearLayout>
+
+            <!-- Опыт -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="Опыт"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp"/>
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="7 лет"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="5 лет"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="4 года"
+                    android:textColor="@color/dark_blue" />
+            </LinearLayout>
+
+            <!-- Доступность -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="Время"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="1–2 часа"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="1–2 часа"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="2–4 часа"
+                    android:textColor="@color/dark_blue" />
+            </LinearLayout>
+
+            <!-- Формат -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="Формат"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Видео, чат"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Чат"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Видео"
+                    android:textColor="@color/dark_blue" />
+            </LinearLayout>
+
+            <!-- Условия -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="Условия"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Бесплатно"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Валюта"
+                    android:textColor="@color/dark_blue" />
+
+                <TextView
+                    android:layout_width="89dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_comparison_cell"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:textSize="12sp"
+                    android:text="Бесплатно"
+                    android:textColor="@color/dark_blue" />
+            </LinearLayout>
+            <!-- Кнопки выбора наставника -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Пустая ячейка под столбец критериев -->
+                <TextView
+                    android:layout_width="112dp"
+                    android:layout_height="55dp" />
+
+                <Button
+                    android:id="@+id/btnChooseMentor1"
+                    android:layout_width="89dp"
+                    android:layout_height="40dp"
+                    android:backgroundTint="#DCECFB"
+                    android:text="ВЫБРАТЬ"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnChooseMentor2"
+                    android:layout_width="89dp"
+                    android:layout_height="40dp"
+                    android:backgroundTint="#DCECFB"
+                    android:text="ВЫБРАТЬ"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnChooseMentor3"
+                    android:layout_width="89dp"
+                    android:layout_height="40dp"
+                    android:text="ВЫБРАТЬ"
+                    android:textSize="11sp"
+                    android:textColor="@color/dark_blue"
+                    android:backgroundTint="#DCECFB" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
