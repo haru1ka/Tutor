@@ -47,12 +47,16 @@ class StudentQuestionnaireStep3Fragment :
 
         view.findViewById<View>(R.id.btnFinishStudentQuestionnaire)
             .setOnClickListener {
-                // Здесь позже подключим экран успешного заполнения
+                findNavController().navigate(
+                    R.id.action_studentQuestionnaireStep3Fragment_to_recommendationsFragment
+                )
             }
     }
 
     private fun setupSingleChoice(view: View, ids: List<Int>) {
-        val options = ids.map { view.findViewById<TextView>(it) }
+        val options = ids.map {
+            view.findViewById<TextView>(it)
+        }
 
         options.forEach { option ->
             option.setOnClickListener {

@@ -123,10 +123,44 @@
             app:destination="@id/studentQuestionnaireStep3Fragment" />
 
     </fragment>
+
     <fragment
         android:id="@+id/studentQuestionnaireStep3Fragment"
         android:name="com.example.tutor.auth.StudentQuestionnaireStep3Fragment"
         android:label="Анкета ученика — шаг 3"
-        tools:layout="@layout/fragment_student_questionnaire_step3" />
+        tools:layout="@layout/fragment_student_questionnaire_step3">
 
+        <action
+            android:id="@+id/action_studentQuestionnaireStep3Fragment_to_recommendationsFragment"
+            app:destination="@id/recommendationsFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/recommendationsFragment"
+        android:name="com.example.tutor.auth.RecommendationsFragment"
+        android:label="Рекомендации для вас"
+        tools:layout="@layout/fragment_recommendations">
+
+        <action
+            android:id="@+id/action_recommendationsFragment_to_mentorComparisonFragment"
+            app:destination="@id/mentorComparisonFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/mentorComparisonFragment"
+        android:name="com.example.tutor.auth.MentorComparisonFragment"
+        android:label="Сравнение наставников"
+        tools:layout="@layout/fragment_mentor_comparison" >
+    <action
+        android:id="@+id/action_mentorComparisonFragment_to_mentorProfileFragment"
+        app:destination="@id/mentorProfileFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/mentorProfileFragment"
+        android:name="com.example.tutor.auth.MentorProfileFragment"
+        android:label="Профиль наставника">
+
+    </fragment>
 </navigation>
