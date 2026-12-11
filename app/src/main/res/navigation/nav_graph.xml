@@ -160,7 +160,12 @@
     <fragment
         android:id="@+id/mentorProfileFragment"
         android:name="com.example.tutor.auth.MentorProfileFragment"
-        android:label="Профиль наставника">
+        android:label="Профиль наставника"
+        tools:layout="@layout/fragment_mentor_profile" />
 
-    </fragment>
+    <fragment
+        android:id="@+id/chatbotFragment"
+        android:name="com.example.tutor.auth.ChatbotFragment"
+        android:label="Куратор-бот" />
+
 </navigation>
