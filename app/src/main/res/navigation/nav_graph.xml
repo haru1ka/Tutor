@@ -163,4 +163,27 @@
         android:label="Профиль наставника">
 
     </fragment>
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.tutor.workspace.CalendarFragment"
+        android:label="@string/workspace_calendar"
+        tools:layout="@layout/fragment_calendar" />
+
+    <fragment
+        android:id="@+id/chatsFragment"
+        android:name="com.example.tutor.workspace.ChatsFragment"
+        android:label="@string/workspace_chats"
+        tools:layout="@layout/fragment_chats">
+        <action
+            android:id="@+id/action_chatsFragment_to_conversationFragment"
+            app:destination="@id/conversationFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/conversationFragment"
+        android:name="com.example.tutor.workspace.ConversationFragment"
+        android:label="@string/workspace_chats"
+        tools:layout="@layout/fragment_conversation">
+        <argument android:name="isBot" app:argType="boolean" />
+    </fragment>
 </navigation>
