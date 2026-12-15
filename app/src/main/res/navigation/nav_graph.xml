@@ -163,6 +163,24 @@
         android:label="Профиль наставника"
         tools:layout="@layout/fragment_mentor_profile" />
     <fragment
+        android:id="@+id/studentHomeFragment"
+        android:name="com.example.tutor.StudentHomeFragment"
+        android:label="Личный кабинет студента"
+        tools:layout="@layout/fragment_student_home"/>
+
+    <fragment
+        android:id="@+id/applicationsFragment"
+        android:name="com.example.tutor.ApplicationsFragment"
+        android:label="Заявки"
+        tools:layout="@layout/fragment_applications"/>
+
+    <fragment
+        android:id="@+id/mentorDashboardFragment"
+        android:name="com.example.tutor.MentorDashboardFragment"
+        android:label="Дашборд наставника"
+        tools:layout="@layout/fragment_mentor_dashboard"/>
+
+    <fragment
         android:id="@+id/calendarFragment"
         android:name="com.example.tutor.workspace.CalendarFragment"
         android:label="@string/workspace_calendar"
