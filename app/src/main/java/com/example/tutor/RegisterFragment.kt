@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.tutor.R
+import com.example.tutor.workspace.cabinetNameKey
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
 
@@ -37,7 +38,10 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                     Role.MENTOR -> R.id.action_registerFragment2_to_mentorQuestionnaireFragment
                     else -> R.id.action_registerFragment2_to_studentQuestionnaireFragment
                 }
-                findNavController().navigate(actionId)
+                val nav = findNavController()
+                nav.getBackStackEntry(R.id.nav_graph).savedStateHandle[cabinetNameKey(role == Role.MENTOR)] =
+                    etName.text.toString().trim()
+                nav.navigate(actionId)
             }
         }
 

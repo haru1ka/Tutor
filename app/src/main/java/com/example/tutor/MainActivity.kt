@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
             val home = homeDestination()
             when (item.itemId) {
                 R.id.workspaceHome -> nav.popBackStack(home, false)
-                R.id.calendarFragment, R.id.chatsFragment -> {
+                R.id.calendarFragment, R.id.chatsFragment, R.id.workspaceProfile -> {
                     nav.navigate(item.itemId, null, navOptions {
                         popUpTo(home)
                         launchSingleTop = true
@@ -79,6 +79,7 @@ class MainActivity : AppCompatActivity() {
             val selected = when (destination.id) {
                 R.id.recommendationsFragment -> R.id.workspaceHome
                 R.id.calendarFragment -> R.id.calendarFragment
+                R.id.workspaceProfile -> R.id.workspaceProfile
                 R.id.chatsFragment, R.id.conversationFragment, R.id.chatbotFragment -> R.id.chatsFragment
                 else -> null
             }

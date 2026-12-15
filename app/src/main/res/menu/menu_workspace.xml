@@ -2,5 +2,5 @@
     <item android:id="@+id/workspaceHome" android:title="@string/workspace_home" android:icon="@drawable/ic_tutor_home" />
     <item android:id="@+id/calendarFragment" android:title="@string/workspace_calendar" android:icon="@drawable/ic_tutor_calendar" />
     <item android:id="@+id/chatsFragment" android:title="@string/workspace_chats" android:icon="@drawable/ic_tutor_chats" />
-    <item android:id="@+id/workspaceProfile" android:title="@string/workspace_profile" android:icon="@drawable/ic_tutor_profile" android:enabled="false" />
+    <item android:id="@+id/workspaceProfile" android:title="@string/workspace_profile" android:icon="@drawable/ic_tutor_profile" />
 </menu>

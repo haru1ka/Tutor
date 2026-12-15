@@ -13,7 +13,7 @@ class MentorQuestionnaireSuccessFragment :
         super.onViewCreated(view, savedInstanceState)
 
         view.findViewById<View>(R.id.btnGoHome).setOnClickListener {
-            findNavController().navigate(R.id.calendarFragment)
+            findNavController().navigate(R.id.workspaceProfile)
         }
     }
 }

@@ -13,7 +13,6 @@
     <string name="calendar_date_time">%1$s, %2$s</string>
     <string name="calendar_join">Подключиться</string>
     <string name="calendar_demo_details">%1$s\n%2$s\n\nЭто демонстрационная встреча. Ссылка для подключения пока недоступна.</string>
-    <string name="calendar_open">Открыть календарь</string>
     <string name="session_portfolio">Портфолио</string>
     <string name="session_python">Разбор Python</string>
     <string name="session_sql">Практика SQL</string>

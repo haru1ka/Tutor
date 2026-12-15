@@ -210,4 +210,9 @@
         android:name="com.example.tutor.auth.ChatbotFragment"
         android:label="@string/chat_bot"
         tools:layout="@layout/fragment_conversation" />
+    <fragment
+        android:id="@+id/workspaceProfile"
+        android:name="com.example.tutor.workspace.CabinetFragment"
+        android:label="@string/cabinet_title"
+        tools:layout="@layout/fragment_cabinet" />
 </navigation>

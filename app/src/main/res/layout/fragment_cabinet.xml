@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white">
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/cabinet_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="32dp"
+            android:paddingVertical="28dp">
+            <TextView
+                android:id="@+id/cabinet_greeting"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/cabinet_contact_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="28dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_greeting" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cabinet_contact_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_contact_heading"
+                android:background="@color/cabinet_card"
+                android:padding="14dp">
+                <TextView
+                    android:id="@+id/cabinet_contact_avatar"
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:fontFamily="@font/inter"
+                    android:textColor="@color/black"
+                    android:textSize="20sp"
+                    android:background="@drawable/bg_chat_avatar"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/cabinet_contact_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/cabinet_contact_avatar"
+                    app:layout_constraintTop_toTopOf="@id/cabinet_contact_avatar"
+                    app:layout_constraintBottom_toBottomOf="@id/cabinet_contact_avatar"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cabinet_write"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginTop="10dp"
+                    app:layout_constraintTop_toBottomOf="@id/cabinet_contact_avatar"
+                    android:minWidth="176dp"
+                    android:minHeight="50dp"
+                    android:text="@string/cabinet_write"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    app:backgroundTint="@color/cabinet_button"
+                    app:cornerRadius="14dp"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/cabinet_progress_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:text="@string/cabinet_progress_heading"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="28dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_contact_card" />
+
+            <TextView
+                android:id="@+id/cabinet_progress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:background="@drawable/bg_cabinet_pill"
+                android:minHeight="44dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_progress_heading" />
+
+            <TextView
+                android:id="@+id/cabinet_goals_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="28dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_progress" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/cabinet_portfolio_check"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                app:buttonTint="@color/cabinet_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/cabinet_portfolio_label"
+                app:layout_constraintBottom_toBottomOf="@id/cabinet_portfolio_label" />
+
+            <TextView
+                android:id="@+id/cabinet_portfolio_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:text="@string/cabinet_portfolio"
+                android:background="@drawable/bg_cabinet_pill"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_goals_heading"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toEndOf="@id/cabinet_portfolio_check"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/cabinet_internship_check"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:gravity="center"
+                app:buttonTint="@color/cabinet_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/cabinet_internship_label"
+                app:layout_constraintBottom_toBottomOf="@id/cabinet_internship_label" />
+
+            <TextView
+                android:id="@+id/cabinet_internship_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:text="@string/cabinet_internship"
+                android:background="@drawable/bg_cabinet_pill"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_portfolio_label"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toEndOf="@id/cabinet_internship_check"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/cabinet_achievements_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:text="@string/cabinet_achievements_heading"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="28dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_internship_label" />
+
+            <TextView
+                android:id="@+id/cabinet_achievement"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:text="@string/cabinet_first_step"
+                android:background="@drawable/bg_cabinet_pill"
+                android:minHeight="44dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/cabinet_achievements_heading"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cabinet_title">Личный кабинет</string>
+    <string name="cabinet_open">Открыть личный кабинет</string>
+    <string name="cabinet_greeting">Привет, %1$s!</string>
+    <string name="cabinet_mentor_first_name">Алексей</string>
+    <string name="cabinet_your_mentor">Ваш наставник</string>
+    <string name="cabinet_your_student">Ваш ученик</string>
+    <string name="cabinet_write">Написать</string>
+    <string name="cabinet_progress_heading">Прогресс по цели</string>
+    <string name="cabinet_skills_progress">Освоено %1$d%% навыков</string>
+    <string name="cabinet_my_goals">Мои цели</string>
+    <string name="cabinet_student_goals">Цели ученика</string>
+    <string name="cabinet_portfolio">Собрать портфолио</string>
+    <string name="cabinet_internship">Найти стажировку</string>
+    <string name="cabinet_achievements_heading">Достижения</string>
+    <string name="cabinet_first_step">🏅  Первый шаг</string>
+</resources>
