@@ -1,6 +1,5 @@
 package com.example.tutor.workspace
 
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -12,15 +11,16 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.tutor.R
+import com.example.tutor.databinding.FragmentChatbotBinding
 import com.example.tutor.databinding.FragmentConversationBinding
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class ConversationFragment : Fragment(R.layout.fragment_conversation) {
+open class ConversationFragment : Fragment(R.layout.fragment_conversation) {
+    protected open val isBot: Boolean = false
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentConversationBinding.bind(view)
         val nav = findNavController()
-        val isBot = requireArguments().getBoolean("isBot")
         val isMentor = nav.isMentorWorkspace()
         val key = conversationKey(isBot, isMentor)
         val state = nav.getBackStackEntry(R.id.nav_graph).savedStateHandle
@@ -33,6 +33,14 @@ class ConversationFragment : Fragment(R.layout.fragment_conversation) {
 
         binding.conversationTitle.setText(chatTitle(isBot, isMentor))
         binding.contactCurator.isVisible = isBot
+        if (isBot) {
+            binding.conversationTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                R.drawable.robot_icon, 0, 0, 0
+            )
+            binding.conversationTitle.compoundDrawablePadding = view.dp(8)
+            binding.contactCurator.setIconResource(R.drawable.person_icon)
+            binding.messageInput.setBackgroundResource(R.drawable.chat_input_background)
+        }
         binding.contactCurator.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.chat_contact_curator)
@@ -43,30 +51,28 @@ class ConversationFragment : Fragment(R.layout.fragment_conversation) {
         binding.chatBack.setOnClickListener { nav.popBackStack() }
 
         fun render(scrollToEnd: Boolean) {
-            val opening = getString(if (isBot) R.string.chat_bot_greeting else R.string.chat_preview_mentor)
-            val rows = mutableListOf<View>(bubble(opening, outgoing = false))
+            val rows = mutableListOf<View>()
             if (isBot) {
-                topics.keys.forEach { topic ->
-                    rows.add(MaterialButton(requireContext()).apply {
-                        text = topic
-                        isAllCaps = false
-                        backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.blue))
-                        setTextColor(ContextCompat.getColor(context, R.color.dark_blue))
-                        layoutParams = ConstraintLayout.LayoutParams(0, ConstraintLayout.LayoutParams.WRAP_CONTENT)
-                        setOnClickListener {
+                val intro = FragmentChatbotBinding.inflate(layoutInflater, binding.messageList, false)
+                listOf(intro.btnMentorQuestion, intro.btnSessionQuestion, intro.btnPaymentQuestion)
+                    .forEach { button ->
+                        button.setOnClickListener {
+                            val topic = button.text.toString()
                             messages.add(">$topic")
                             messages.add("<" + getString(topics.getValue(topic)))
                             state[key] = ArrayList(messages)
                             render(scrollToEnd = true)
                         }
-                    })
-                }
+                    }
+                rows.add(intro.root)
+            } else {
+                rows.add(bubble(getString(R.string.chat_preview_mentor), outgoing = false))
             }
             rows += messages.map { bubble(it.drop(1), outgoing = it.startsWith(">")) }
             binding.messageList.showRows(rows, spacing = 8)
             val constraints = ConstraintSet()
             constraints.clone(binding.messageList)
-            rows.filterIsInstance<TextView>().filterNot { it is MaterialButton }.forEach { row ->
+            rows.filterIsInstance<TextView>().forEach { row ->
                 val outgoing = row.tag == true
                 constraints.setHorizontalBias(row.id, if (outgoing) 1f else 0f)
                 constraints.setMargin(row.id, if (outgoing) ConstraintSet.START else ConstraintSet.END, row.dp(54))

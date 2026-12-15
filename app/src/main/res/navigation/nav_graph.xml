@@ -160,7 +160,36 @@
     <fragment
         android:id="@+id/mentorProfileFragment"
         android:name="com.example.tutor.auth.MentorProfileFragment"
-        android:label="Профиль наставника">
+        android:label="Профиль наставника"
+        tools:layout="@layout/fragment_mentor_profile" />
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.tutor.workspace.CalendarFragment"
+        android:label="@string/workspace_calendar"
+        tools:layout="@layout/fragment_calendar" />
 
+    <fragment
+        android:id="@+id/chatsFragment"
+        android:name="com.example.tutor.workspace.ChatsFragment"
+        android:label="@string/workspace_chats"
+        tools:layout="@layout/fragment_chats">
+        <action
+            android:id="@+id/action_chatsFragment_to_conversationFragment"
+            app:destination="@id/conversationFragment" />
+        <action
+            android:id="@+id/action_chatsFragment_to_chatbotFragment"
+            app:destination="@id/chatbotFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/conversationFragment"
+        android:name="com.example.tutor.workspace.ConversationFragment"
+        android:label="@string/workspace_chats"
+        tools:layout="@layout/fragment_conversation" />
+
+    <fragment
+        android:id="@+id/chatbotFragment"
+        android:name="com.example.tutor.auth.ChatbotFragment"
+        android:label="@string/chat_bot"
+        tools:layout="@layout/fragment_conversation" />
 </navigation>

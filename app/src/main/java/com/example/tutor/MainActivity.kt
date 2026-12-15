@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val isConversation = nav.currentDestination?.id == R.id.conversationFragment
+            val isConversation = nav.currentDestination?.id.isConversation()
             if (isConversation) {
                 binding.workspaceNavigation.isVisible =
                     !insets.isVisible(WindowInsetsCompat.Type.ime())
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         }
         bottom.setOnItemReselectedListener { item ->
             if (item.itemId == R.id.chatsFragment &&
-                nav.currentDestination?.id == R.id.conversationFragment
+                nav.currentDestination?.id.isConversation()
             ) {
                 nav.popBackStack(R.id.chatsFragment, false)
             }
@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
             val selected = when (destination.id) {
                 R.id.recommendationsFragment -> R.id.workspaceHome
                 R.id.calendarFragment -> R.id.calendarFragment
-                R.id.chatsFragment, R.id.conversationFragment -> R.id.chatsFragment
+                R.id.chatsFragment, R.id.conversationFragment, R.id.chatbotFragment -> R.id.chatsFragment
                 else -> null
             }
             bottom.isVisible = selected != null
@@ -89,3 +89,6 @@ class MainActivity : AppCompatActivity() {
         return nav
     }
 }
+
+private fun Int?.isConversation(): Boolean =
+    this == R.id.conversationFragment || this == R.id.chatbotFragment

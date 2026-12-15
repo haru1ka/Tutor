@@ -20,6 +20,7 @@ class ChatsFragment : Fragment(R.layout.fragment_chats) {
             val lastMessage = state.get<ArrayList<String>>(conversationKey(isBot, isMentor))?.lastOrNull()
             row.chatName.setText(chatTitle(isBot, isMentor))
             row.chatBotIcon.isVisible = isBot
+            row.chatBotIcon.setImageResource(R.drawable.robot_icon)
             if (!isBot) {
                 row.chatAvatar.setText(if (isMentor) R.string.chat_student_initials else R.string.chat_mentor_initials)
             }
@@ -29,8 +30,8 @@ class ChatsFragment : Fragment(R.layout.fragment_chats) {
             if (lastMessage != null) row.chatTime.setText(R.string.chat_now)
             row.root.setOnClickListener {
                 nav.navigate(
-                    R.id.action_chatsFragment_to_conversationFragment,
-                    Bundle().apply { putBoolean("isBot", isBot) }
+                    if (isBot) R.id.action_chatsFragment_to_chatbotFragment
+                    else R.id.action_chatsFragment_to_conversationFragment
                 )
             }
             row.root

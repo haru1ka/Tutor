@@ -39,4 +39,5 @@
     <string name="calendar_student_victoria">Виктория</string>
     <string name="chat_contact_curator">Позвать куратора</string>
     <string name="chat_curator_unavailable">Связь с куратором пока недоступна в демонстрационной версии.</string>
+    <string name="chat_bot_hint">Выберите тему или напишите нам</string>
 </resources>
