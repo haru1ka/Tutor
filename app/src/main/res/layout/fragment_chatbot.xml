@@ -3,158 +3,61 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F8F8F8"
-    android:paddingStart="30dp"
-    android:paddingEnd="30dp">
+    android:layout_height="wrap_content">
 
-    <!-- Верхняя панель -->
-    <LinearLayout
-        android:id="@+id/topBar"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:drawableStart="@drawable/ic_arrow_back"
-            android:id="@+id/btnBack"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:text="Назад"
-            android:textColor="#83A7C2"
-            android:textSize="16sp"
-            android:clickable="true"
-            android:focusable="true"/>
-        <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:src="@drawable/robot_icon"
-            android:scaleType="fitCenter"
-            android:contentDescription="Куратор-бот"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="Куратор-бот"
-            android:textColor="#17466C"
-            android:textSize="15sp"
-            android:textStyle="bold"/>
-
-    </LinearLayout>
-
-    <!-- Приветственное сообщение -->
     <TextView
         android:id="@+id/tvGreeting"
-        android:layout_width="260dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="55dp"
+        android:text="@string/chat_bot_greeting"
         android:background="@drawable/chat_bot_bubble"
-        android:padding="17dp"
-        android:text="Здравствуйте! Я помощник платформы. Чем могу помочь?"
+        android:fontFamily="@font/inter"
+        android:padding="16dp"
         android:textColor="@color/dark_blue"
-        android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/topBar"/>
-
-    <!-- Подсказка -->
-    <TextView
-        android:id="@+id/tvHint"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Выберите тему или напишите нам"
-        android:textColor="@color/grey"
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvGreeting"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Варианты вопросов -->
-    <LinearLayout
-        android:id="@+id/topicsContainer"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/tvHint">
+        android:text="@string/chat_bot_hint"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/dark_blue"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvGreeting" />
 
-        <TextView
-            android:id="@+id/btnMentorQuestion"
-            style="@style/ChatTopicButton"
-            android:text="Как выбрать наставника?"/>
-
-        <TextView
-            android:id="@+id/btnSessionQuestion"
-            style="@style/ChatTopicButton"
-            android:layout_marginTop="10dp"
-            android:text="Как перенести сессию?"/>
-
-        <TextView
-            android:id="@+id/btnPaymentQuestion"
-            style="@style/ChatTopicButton"
-            android:layout_marginTop="10dp"
-            android:text="Проблемы с оплатой"/>
-
-    </LinearLayout>
-
-    <!-- Нижняя панель -->
-    <LinearLayout
-        android:id="@+id/bottomPanel"
-        android:layout_width="match_parent"
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnMentorQuestion"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:text="@string/chat_bot_choose"
+        style="@style/ChatTopicButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvHint" />
 
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSessionQuestion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/chat_preview_bot"
+        style="@style/ChatTopicButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnMentorQuestion" />
 
-        <LinearLayout
-            android:id="@+id/btnCallCurator"
-            android:layout_width="257dp"
-            android:layout_height="65dp"
-            android:background="@drawable/chat_call_button"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="27dp"
-                android:layout_height="27dp"
-                android:src="@drawable/person_icon"
-                android:scaleType="fitCenter"
-                android:contentDescription="Иконка куратора"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="Позвать куратора"
-                android:textColor="#78A3C7"
-                android:textSize="19sp"
-                android:textStyle="bold"/>
-
-        </LinearLayout>
-
-
-        <EditText
-            android:id="@+id/etMessage"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/chat_input_background"
-            android:hint="Напишите сообщение"
-            android:paddingStart="15dp"
-            android:paddingEnd="15dp"
-            android:textSize="14sp"
-            android:textColor="#17466C"
-            android:textColorHint="@color/grey"
-            android:singleLine="true"
-            android:inputType="text"/>
-
-    </LinearLayout>
-
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnPaymentQuestion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/chat_bot_payments"
+        style="@style/ChatTopicButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnSessionQuestion" />
 </androidx.constraintlayout.widget.ConstraintLayout>
